@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React, { useState } from "react";
 import "./../styles/App.css";
 import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 
@@ -98,14 +98,11 @@ const App = () => {
     <div>
       <BrowserRouter>
         <nav className="navbar">
-          <Link to="/" className="logo">
-            Mobile Store
-          </Link>
-
           <ul>
             <li>
               <Link to="/">Home</Link>
             </li>
+
             <li>
               <Link to="/admin">Admin Panel</Link>
             </li>
@@ -113,18 +110,19 @@ const App = () => {
         </nav>
 
         <Routes>
-          <Route path="/" element={<Products products={products} />}>
-            <Route
-              path="/:id"
-              element={
-                <ProductDetails
-                  products={products}
-                  updateProduct={updateProduct}
-                  deleteProduct={deleteProduct}
-                />
-              }
-            />
-          </Route>
+          <Route path="/" element={<Products products={products} />} />
+
+          <Route
+            path="/products/:id"
+            element={
+              <ProductDetails
+                products={products}
+                updateProduct={updateProduct}
+                deleteProduct={deleteProduct}
+              />
+            }
+          />
+
           <Route
             path="/admin"
             element={
