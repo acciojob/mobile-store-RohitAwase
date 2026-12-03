@@ -24,8 +24,10 @@ function ProductDetails({ products, updateProduct }) {
     return (
       <div className="container">
         <h2>Product Not Found</h2>
-        <button className="btn" onClick={() => navigate("/")}>
-          Back
+        <button 
+        className="btn" 
+        onClick={() => navigate("/")}>
+            Back
         </button>
       </div>
     );
